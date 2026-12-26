@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BugMender AI — ИИ-помощник по исправлению ошибок</title>
+<meta name="description" content="BugMender AI помогает находить причины ошибок Windows, Linux, macOS, Python, Node.js и Git, получать исправленный код и безопасные команды терминала с помощью ИИ.">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BugMender AI — умный помощник по исправлению ошибок">
+<meta property="og:description" content="Вставьте текст ошибки и получите диагностику, исправленный код и команды терминала.">
+<meta property="og:site_name" content="BugMender AI">
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#263451;--text:#edf3ff;--muted:#9aabc8;--blue:#79a7ff;--cyan:#62e0d0;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2c50 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:20px;letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7ba8ff,#63e1d0);display:grid;place-items:center;color:#071321;font-weight:900}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{max-width:760px;margin:0 auto 30px;text-align:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-2px;margin:14px 0}.hero p{color:var(--muted);font-size:17px;margin:0 auto;max-width:620px}
+.layout{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}.card{background:linear-gradient(180deg,#151f35,#10182a);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 45px #0002}.card h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+label{display:block;font-weight:650;font-size:13px;margin:16px 0 8px}textarea,select{width:100%;background:#0b1325;border:1px solid #2a3a59;border-radius:12px;color:var(--text);padding:13px 14px;font:inherit;outline:none}textarea{min-height:180px;resize:vertical}textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #79a7ff20}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:750;font-size:14px;cursor:pointer;transition:.15s}button:hover{transform:translateY(-1px)}.primary{background:linear-gradient(100deg,#80aaff,#64dfd0);color:#071321;width:100%;margin-top:17px}.secondary{background:#233250;color:#eaf1ff;border:1px solid #344765}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.output{min-height:240px;background:#0a1222;border:1px solid #263653;border-radius:14px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;color:#dce8ff;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.placeholder{color:#7486a5;font-family:inherit}.note{font-size:12px;color:var(--muted);margin-top:13px}.warning{border-left:3px solid var(--warn);padding:9px 12px;background:#ffd27a10;color:#e9d8b6;border-radius:0 9px 9px 0;font-size:12px;margin-top:14px}.steps{display:grid;gap:10px;margin-top:16px}.step{display:flex;gap:10px;color:var(--muted);font-size:13px}.num{flex:none;width:23px;height:23px;border-radius:8px;background:#223454;color:var(--cyan);display:grid;place-items:center;font-weight:800}
+footer{text-align:center;color:#7183a2;font-size:12px;margin-top:32px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.top{margin-bottom:35px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">F</div>BugMender AI</div><div class="pill">Локальный помощник · без отправки данных</div></header>
+<section class="hero"><div class="eyebrow">Диагностика и исправления</div><h1>Разберёмся с ошибкой.<br><span style="color:#7faaff">Шаг за шагом.</span></h1><p>Вставь текст ошибки или лог. BugMender AI подберёт диагностические команды и подготовит запрос для генерации точного решения.</p></section>
+<main class="layout">
+<section class="card">
+<h2>1. Опиши проблему</h2><p class="sub">Вставь ошибку целиком — чем больше контекста, тем лучше.</p>
+<label for="error">Текст ошибки / лог</label><textarea id="error" placeholder="Например: npm ERR! ERESOLVE unable to resolve dependency tree&#10;Или: Windows не может найти указанный файл..."></textarea>
+<div class="row"><div><label for="os">Операционная система</label><select id="os"><option value="windows">Windows 10 / 11</option><option value="linux">Linux</option><option value="mac">macOS</option></select></div><div><label for="area">Где возникла ошибка?</label><select id="area"><option value="auto">Определить автоматически</option><option value="python">Python</option><option value="node">Node.js / npm</option><option value="git">Git</option><option value="network">Интернет / сеть</option><option value="system">Система Windows</option><option value="other">Другая программа</option></select></div></div>
+<button class="primary" onclick="generate()">⚡ Быстрая диагностика</button>
+<button class="primary" id="aiButton" style="background:linear-gradient(100deg,#b99aff,#7faaff);margin-top:9px" onclick="askAI()">✨ Решить с помощью ИИ</button>
+<div class="note">Работает прямо в браузере. Для сложных ошибок используй подготовленный AI-запрос справа.</div>
+</section>
+<section class="card">
+<h2>2. План исправления</h2><p class="sub">Сначала диагностика, затем безопасные действия.</p><div class="note" style="margin:0 0 12px">ИИ-анализ требует запуска сервера и API-ключа.</div>
+<div id="result" class="output"><span class="placeholder">Здесь появятся объяснение ошибки, команды терминала и порядок действий.</span></div>
+<div class="actions"><button class="secondary" onclick="copyCommands()">Копировать команды</button><button class="secondary" onclick="copyPrompt()">Копировать AI-запрос</button></div>
+<div class="warning">Важно: BugMender AI не запускает команды автоматически. Проверь каждую команду и создай резервную копию важных данных перед изменениями.</div>
+<div class="steps"><div class="step"><span class="num">1</span><span>Скопируй диагностику и выполни её в терминале.</span></div><div class="step"><span class="num">2</span><span>Если причина не найдена — отправь AI-запрос в ChatGPT или другой ИИ.</span></div><div class="step"><span class="num">3</span><span>Изучи предложенный скрипт, прежде чем запускать его.</span></div></div>
+</section>
+</main>
+<footer>BugMender AI · Генератор подсказок, а не удалённое управление компьютером.</footer>
+</div>
+<script>
+let commands='', promptText='';
+function generate(){
+ const raw=document.getElementById('error').value.trim(), os=document.getElementById('os').value, area=document.getElementById('area').value;
+ const out=document.getElementById('result');
+ if(!raw){out.textContent='Сначала вставь текст ошибки или лог.';commands='';promptText='';return}
+ const s=raw.toLowerCase(); let kind=area;
+ if(kind==='auto'){
+  if(/npm|node_modules|package\\.json|eresolve/.test(s))kind='node';
+  else if(/python|pip|modulenotfounderror|traceback/.test(s))kind='python';
+  else if(/git|fatal:|repository/.test(s))kind='git';
+  else if(/dns| интернет|network|connection|timeout|сеть/.test(s))kind='network';
+  else if(/windows|sfc|dism|dll|системн/.test(s))kind='system';
+  else kind='other';
+ }
+ const shell=os==='windows'?'PowerShell':'Терминал';
+ let diag=[], fix=[], explanation='';
+ if(kind==='node'){
+  explanation='Похоже на проблему Node.js/npm: зависимости, версия пакета или повреждённая папка node_modules.';
+  diag=os==='windows'?['node --version','npm --version','npm ls']:['node --version','npm --version','npm ls'];
+  fix=['npm cache verify','npm install'];
+  if(/eresolve|dependency tree/.test(s))fix.push('npm explain <имя-пакета>  # выяснить конфликт зависимостей');
+  if(/missing script|enoent/.test(s))fix.push('Проверь, что терминал открыт в папке проекта и в package.json есть нужный script.');
+ }else if(kind==='python'){
+  explanation='Похоже на ошибку Python или pip. Частая причина — пакет установлен не в то окружение или используется другая версия Python.';
+  diag=os==='windows'?['py --version','py -m pip --version','py -m pip list']:['python3 --version','python3 -m pip --version','python3 -m pip list'];
+  fix=os==='windows'?['py -m pip install --upgrade pip','py -m pip install <имя-пакета>']:['python3 -m pip install --upgrade pip','python3 -m pip install <имя-пакета>'];
+  if(/modulenotfounderror|no module named/.test(s))fix.push('Установи отсутствующий модуль в то же виртуальное окружение, которым запускаешь скрипт.');
+ }else if(kind==='git'){
+  explanation='Похоже на проблему Git: состояние репозитория, ветка, удалённый адрес или доступ.';
+  diag=['git status','git branch --show-current','git remote -v','git log -1 --oneline'];
+  fix=['Проверь git status и адрес remote перед изменением истории.','Если изменения важны — сохрани их отдельным коммитом или резервной копией.'];
+ }else if(kind==='network'){
+  explanation='Похоже на сетевую проблему: DNS, шлюз, соединение или настройки прокси.';
+  diag=os==='windows'?['ipconfig /all','nslookup example.com','ping 1.1.1.1']:['ip addr','nslookup example.com','ping -c 4 1.1.1.1'];
+  fix=os==='windows'?['ipconfig /flushdns']:['sudo resolvectl flush-caches  # если systemd-resolved установлен'];
+ }else if(kind==='system'){
+  explanation='Похоже на системную ошибку. Начни с проверки целостности системных файлов.';
+  diag=os==='windows'?['sfc /verifyonly','DISM /Online /Cleanup-Image /CheckHealth']:['Проверь системный журнал и свободное место на диске.'];
+  fix=os==='windows'?['sfc /scannow  # запуск от имени администратора','DISM /Online /Cleanup-Image /RestoreHealth  # запуск от имени администратора']:['Сделай резервную копию важных данных и проверь журналы системы перед восстановлением.'];
+ }else{
+  explanation='Тип ошибки не удалось надёжно определить. Ниже — безопасный сбор контекста; точные команды зависят от программы.';
+  diag=os==='windows'?['Get-Location','Get-ComputerInfo | Select-Object WindowsProductName, OsVersion','Get-PSDrive -PSProvider FileSystem']:os==='mac'?['pwd','sw_vers','df -h']:['pwd','uname -a','df -h'];
+  fix=['Не запускай случайные команды из интернета. Сначала определи программу, версию и точное действие, после которого появилась ошибка.'];
+ }
+ commands=[...diag,...fix.filter(x=>!x.startsWith('Проверь')&&!x.startsWith('Если')&&!x.startsWith('Не'))].join('\n');
+ promptText=`Ты — опытный специалист технической поддержки. Проанализируй ошибку и предложи безопасное исправление.\nОС: ${os}\nОбласть: ${kind}\nТекст ошибки:\n${raw}\n\nТребования:\n1. Объясни вероятную причину и степень уверенности.\n2. Дай пошаговую диагностику.\n3. Сгенерируй команды для ${os==='windows'?'PowerShell':os==='mac'?'macOS Terminal':'Linux shell'}.\n4. Для каждой команды объясни действие и возможные риски.\n5. Не используй удаление данных, отключение защиты, изменение прав или необратимые действия без отдельного предупреждения и подтверждения.\n6. Сначала предложи безопасную проверку, затем исправление. Не утверждай, что команда гарантированно решит проблему.`;
+ out.textContent=`ВЕРОЯТНАЯ ПРИЧИНА\n${explanation}\n\nДИАГНОСТИКА — ${shell}\n${diag.map(x=>'$ '+x).join('\n')}\n\nВОЗМОЖНОЕ ИСПРАВЛЕНИЕ\n${fix.join('\n')}\n\nЕсли это не помогло, скопируй AI-запрос и приложи полный вывод команд.`;
+}
+
+async function askAI(){
+ const error = document.getElementById('error').value.trim();
+ const os = document.getElementById('os').value;
+ const area = document.getElementById('area').value;
+ const out = document.getElementById('result');
+ const button = document.getElementById('aiButton');
+ if(!error){out.textContent='Сначала вставь текст ошибки или лог.';return;}
+ button.disabled = true;
+ button.textContent = '⏳ ИИ анализирует...';
+ out.textContent = 'Отправляем ошибку ИИ. Это может занять несколько секунд...';
+ try {
+   const response = await fetch('/fix', {
+     method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({error, os, area})
+   });
+   const data = await response.json();
+   if(!response.ok) throw new Error(data.error || 'Не удалось получить ответ ИИ');
+   out.textContent = data.solution;
+   promptText = '';
+   commands = '';
+ } catch(e) {
+   out.textContent = 'Не удалось связаться с ИИ-сервером: ' + e.message +
+     '\n\nПроверь, что сервер запущен командой npm start, а OPENAI_API_KEY задан в .env.\nЛокальная диагностика по кнопке выше продолжает работать.';
+ } finally {
+   button.disabled = false;
+   button.textContent = '✨ Решить с помощью ИИ';
+ }
+}
+
+function copyCommands(){if(!commands){alert('Сначала сгенерируй решение.');return}navigator.clipboard.writeText(commands).then(()=>alert('Команды скопированы.'))}
+function copyPrompt(){if(!promptText){alert('Сначала сгенерируй решение.');return}navigator.clipboard.writeText(promptText).then(()=>alert('AI-запрос скопирован.'))}
+</script>
+</body></html>
